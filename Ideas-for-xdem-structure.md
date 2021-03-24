@@ -1,3 +1,10 @@
+Initial global structure of package: 
+
+![](https://drive.google.com/uc?id=1mTKM7F1TXlqjTIxgAX3gG0-OsDIZlY0B)
+
+Editable/commentable document here: 
+https://docs.google.com/presentation/d/1kqa4QYZHIikIJMtLien_eWq33GZ7CtsDz3Au67STumA/edit?usp=sharing
+
 # coreg.py
 
 Each coregistration function should have the following attributes (names to be discussed):
