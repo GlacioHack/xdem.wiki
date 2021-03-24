@@ -28,3 +28,82 @@ for dem in list_dems:
 camera = (X, Y, Z)
 camera_coreg = coreg_final.apply_to_points(camera)
 ```
+
+# filters.py
+
+Contains a set filter operations to 1D and 2D arrays. These belongs to mostly two categories: outlier filtering and interpolation.
+
+## 2D filter ##
+
+To be used directly on array/raster objects.
+Input: 2D np array or xarray
+Output: 2D np array or xarray
+
+### Filtering ###
+- median filter: kwargs = kernel size, threshold 
+- NMAD filter: kwargs = threshold
+- others?
+
+### Interpolation ###
+- bilinear interpolation (use rasterio's?)
+- higher degree interpolation (polynomial, spline...)
+- krigging: requires spstats functionalities
+
+## 1D filter ##
+
+To be used on the output of the hypsometric method for example.
+Input: 1D np array or xarray
+Output: 1D np array or xarray
+
+### Filtering ###
+- median filter
+- NMAD filter
+- other? Romain?
+
+### Interpolation ###
+- linear
+- polynomial
+- LOWESS
+- bayesian (based on e.g. regional hypsometric results)
+
+# dDEM / DEMCollection #
+
+dDEM could be a wrapper around some functionalities described above. Here some ideas of use case:
+```
+# Initialize object (load attributes etc)
+dDEM = xdem.dDEM(dem1, dem2)
+
+# Reproject (or coregister?) both DEM to a common grid and calculate difference in self.dh (?)
+dDEM.reproject_common(ref_grid)
+dDEM.subtract()
+
+# Reject all pixels whose value differ by more than 3 NMAD
+dDEM.filter("NMAD", factor=3)
+
+# Remove all pixels that differ by more than 50 m from their neighbors
+dDEM.filter("median", kernel_size = (5,5), threshold=50)
+
+# Fill voids less than 10 pixels large
+dDEM.interpolate("bilinear", max_size=10)
+
+# Calculate median dh in 100 m bins for individual glaciers using the local hypsometric approach
+# Bins with less than 50% coverage are excluded
+# implace forces to return an object rather than replacing the dh values directly
+hypso_output = dDEM.interpolate("local_hypsometric", outlines=rgi_outlines, bin_height=100, coverage_thresh =0.5, inplace=False)
+
+# Interpolate missing bins
+hypso_output.interpolate("polynomial")
+
+# Calculate geodetic volume change for each glacier
+glaciers_volume_change = hypso_output.get_dv()
+
+# Use to fill dh voids, e.g. to visualize
+dh_filled = hypso_output.as_raster(ref_grid)
+dDEM.filed_data = dh_filled
+
+# Fill larger gaps using the regional hypsometric approach
+dDEM.interpolate("regional_hypsometric", outlines=rgi_outlines, bin_height=100)
+
+# Calculate regional geodetic volume change
+regional_volume_change = dDEM.get_dv()
+```
