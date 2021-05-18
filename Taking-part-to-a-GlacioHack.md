@@ -16,12 +16,17 @@ git clone https://github.com/GlacioHack/xdem.git
 I recommend installing the dependencies for xdem, which include all the dependencies for GeoUtils and more. This requires installing [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) if not already done.
 
 ```
+# Install xdem dependencies
 conda env create -f ./xdem/environment.yml
 conda activate xdem
-conda env update --name xdem --file dev-requirements.txt   # does not work -> what is the right way??
-cd ./GeoUtils
+# Install the dev dependencies, needed for testing etc
+pip install -r xdem/dev-requirements.txt
+# Install xdem
+cd xdem
 pip install -e .
-cd ../xdem
+# Install geoutils and force use the cloned version instead of pip's
+pip uninstall geoutils
+cd ../GeoUtils
 pip install -e .
 ```
 **N.B.:** Installing the whole environment will take several minutes, be patient... or read the N.B below... and yet be patient as it may still take several minutes.
@@ -33,9 +38,6 @@ mamba env create -f environment.yml
 ```
 and replace all other `conda` commands with `mamba`.
 
-4. Test that the install worked. In a Python console:
+4. Test that the install worked. The following command should return no error:
 
-```
-import geoutils
-import xdem
-```
+`python -c "import geoutils; import xdem"`
