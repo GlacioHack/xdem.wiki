@@ -50,10 +50,10 @@ git remote add upstream https://github.com/GlacioHack/GeoUtils.git
 git remote -v
 ```
 The last command should display something like:
-origin	https://github.com/your_username/GeoUtils.git (fetch)
-origin	https://github.com/your_username/GeoUtils.git (push)
-upstream	https://github.com/GlacioHack/GeoUtils.git (fetch)
-upstream	https://github.com/GlacioHack/GeoUtils.git (push)
+> origin	https://github.com/your_username/GeoUtils.git (fetch) \
+> origin	https://github.com/your_username/GeoUtils.git (push) \
+> upstream	https://github.com/GlacioHack/GeoUtils.git (fetch) \
+> upstream	https://github.com/GlacioHack/GeoUtils.git (push)
 
 Similarly for xdem:
 ```
@@ -71,12 +71,10 @@ git reset --hard upstream/master
 
 ### To implement a new feature or fix a bug
 
-1. Create a new local branch - the branch name should state what the feature/fix is e.g. (feature/coreg or fix/bug1)
-
+1. Create a new local branch - the branch name should state what the feature/fix is e.g. (feature/coreg or fix/bug1) \
 `git checkout -b branch_name`
 
-2. Make changes to the code with your favorite editor.
-
+2. Make changes to the code with your favorite editor. \
 Try following the contributor's guidelines summarized here: https://github.com/GlacioHack/xdem/blob/main/CONTRIBUTING.md#code-conventions
 
 3. Commit your changes. Note that commits should be small incremental steps.
@@ -85,42 +83,35 @@ git add path/to/modified/file
 git commit -m "A message summarizing the changes"
 ```
 
-4. Push your changes to a remote branch on your fork
-
+4. Push your changes to a remote branch on your fork \
 `git push --set-upstream origin branch_name`
 
-5. Iterate 2-4 to include as many changes as needed to fix/improve code
+5. Iterate 2-4 to include as many changes as needed to fix/improve code.
 
-6. Test that your changes didn't break the existing code
-
+6. Test that your changes didn't break the existing code. \
 From within the git repository folder, run `pytest -v`. \
 If any error show up, try to understand if this is related to the change you've made. If in doubt, ask someone in the core developers team.
 
-7. Add a new test to ensure that the bug is fixed or the new features does what is expected.
-
+7. Add a new test to ensure that the bug is fixed or the new features does what is expected. \
 We use [pytest](https://realpython.com/pytest-python-testing/) for this.
 All tests are saved in the folder 'tests/', one file per module. For example in GeoUtils, 'tests/test_georaster.py' for all tests related to georaster.py. 
 
 
-7. Create a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) (PR).
-
+8. Create a [pull request](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request) (PR). \
 The simplest is to go to the GeoUtils/xdem GitHub page, click on the "Pull requests" tab (e.g. [here](https://github.com/GlacioHack/GeoUtils/pulls) for GeoUtils) and GitHub should suggest a PR. \
 In the PR, you can add a reviewer and a label (bug, enhancement, documentation etc). At least one other person will need to review your code and validate your changes. This ensures the changes are in line with the structure and design of the projects and that functionalities are not broken. \
 Additionally, the tests will be run in the background and if tests fail, it will not be possible to merge the PR. Tests typically take 5-10 min to run, so one need to wait after each new commit. You can also set your PR as 'Draft' to prevent the tests from running.
 
-8. Merge the PR
-
+9. Merge the PR. \
 Once at least one person approved your changes and all tests succeeded, you can merge the PR using the button on the GitHub page. Your changes will be merged in the GlacioHack main branch and will be available to everyone !!
 
-9. Delete your branch
-
+10. Delete your branch. \
 When the PR is merged, please clean your branches, both locally and remotely:
 ```
 git checkout master
 git branch -d branch_name   # delete your local branch
 git push origin --delete branch_name    # Delete the remote branch
 ```
-
 You can view all your branches with `git branch -a`. The ones with 'remotes' prefix are the remote ones, possibly including branches from other contributors (yours will start with remotes/origin) and the ones without the 'remote' suffix are the local ones.
 
 
