@@ -2,7 +2,9 @@ This wiki page summarizes tips on how to contribute to the GlacioHack packages d
 
 ### Install a local copy of a GlacioHack repository
 
-1. [Create a fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) of the repositories you plan to work on. 
+1. On GitHub, [create a fork](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) of the repositories you plan to work on. 
+
+**Note for Windows users:** The following commands work for a Unix environment, but they should also work if you install [Anaconda](https://docs.anaconda.com/anaconda/user-guide/getting-started/) and type the commands in the "Anaconda prompt".
 
 2. [Clone the repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) on your computer, e.g.:
 ```
@@ -12,8 +14,8 @@ git clone git@github.com:$username/GeoUtils.git
 git clone git@github.com:$username/xdem.git
 ```
 
-3. Install the repository: this should be explained at each repository's level (here for [GeoUtils](https://github.com/GlacioHack/GeoUtils) and [xdem](https://github.com/GlacioHack/xdem))
-I recommend installing the dependencies for xdem, which include all the dependencies for GeoUtils and more. This requires installing [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) if not already done.
+3. Install the repositories: this should be explained at each repository's level (here for [GeoUtils](https://github.com/GlacioHack/GeoUtils) and [xdem](https://github.com/GlacioHack/xdem)).
+For development, I recommend installing the dependencies for xdem, which include all the dependencies for GeoUtils and more. This requires installing [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) if not already done.
 ```
 # Install xdem dependencies
 conda env create -f ./xdem/environment.yml
@@ -26,8 +28,8 @@ pip install -e xdem
 pip uninstall geoutils
 pip install -e GeoUtils
 ```
-**N.B.:** Installing the whole environment will take several minutes, be patient... or read the N.B below... and yet be patient as it may still take several minutes. \
-**N.B.2:** To speed up the process, you may want to use [mamba](https://github.com/mamba-org/mamba) instead of conda:
+**N.B.:** Installing the whole environment will take several minutes, be patient...
+To speed up the process, you *may* want to use [mamba](https://github.com/mamba-org/mamba) instead of conda:
 ```
 conda install -c conda-forge mamba
 mamba env create -f environment.yml
