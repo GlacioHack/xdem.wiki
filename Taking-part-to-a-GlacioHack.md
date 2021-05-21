@@ -7,9 +7,9 @@ This wiki page summarizes tips on how to contribute to the GlacioHack packages d
 2. [Clone the repositories](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) on your computer, e.g.:
 ```
 cd path/where/to/install
-username=your_github_username
-git clone https://github.com/$username/GeoUtils.git
-git clone https://github.com/$username/xdem.git
+username=your_github_username  # or replace directly with your username below for Windows users
+git clone git@github.com:$username/GeoUtils.git
+git clone git@github.com:$username/xdem.git
 ```
 
 3. Install the repository: this should be explained at each repository's level (here for [GeoUtils](https://github.com/GlacioHack/GeoUtils) and [xdem](https://github.com/GlacioHack/xdem))
