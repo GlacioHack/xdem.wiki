@@ -13,6 +13,7 @@ username=your_github_username  # or replace directly with your username below fo
 git clone git@github.com:$username/GeoUtils.git
 git clone git@github.com:$username/xdem.git
 ```
+**Note:** the commands provided are for connection with the ssh protocol. For this you may need to setup an [ssh-key on GitHub](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh). If you prefer to use HTTPS over SSH, you can replace all "git@github.com:" instances by "https://github.com/". More info on the different protocols can be found [here](https://docs.github.com/en/github/getting-started-with-github/getting-started-with-git/about-remote-repositories).
 
 3. Install the repositories: this should be explained at each repository's level (here for [GeoUtils](https://github.com/GlacioHack/GeoUtils) and [xdem](https://github.com/GlacioHack/xdem)).
 For development, I recommend installing the dependencies for xdem, which include all the dependencies for GeoUtils and more. This requires installing [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) if not already done.
@@ -28,7 +29,7 @@ pip install -e xdem
 pip uninstall geoutils
 pip install -e GeoUtils
 ```
-**N.B.:** Installing the whole environment will take several minutes, be patient...
+**Note:** Installing the whole environment will take several minutes, be patient...
 To speed up the process, you *may* want to use [mamba](https://github.com/mamba-org/mamba) instead of conda:
 ```
 conda install -c conda-forge mamba
@@ -46,21 +47,21 @@ and replace all other `conda` commands with `mamba`.
 0. Add the master GitHub repositories to your remotes (only once):
 ```
 cd GeoUtils
-git remote add upstream https://github.com/GlacioHack/GeoUtils.git
+git remote add upstream git@github.com:GlacioHack/GeoUtils.git
 
 # Check that it worked with
 git remote -v
 ```
 The last command should display something like:
-> origin	https://github.com/your_username/GeoUtils.git (fetch) \
-> origin	https://github.com/your_username/GeoUtils.git (push) \
-> upstream	https://github.com/GlacioHack/GeoUtils.git (fetch) \
-> upstream	https://github.com/GlacioHack/GeoUtils.git (push)
+> origin	git@github.com:your_username/GeoUtils.git (fetch) \
+> origin	git@github.com:your_username/GeoUtils.git (push) \
+> upstream	git@github.com:GlacioHack/GeoUtils.git (fetch) \
+> upstream	git@github.com:GlacioHack/GeoUtils.git (push)
 
 Similarly for xdem:
 ```
 cd ../xdem
-git remote add upstream https://github.com/GlacioHack/xdem.git
+git remote add upstream git@github.com:GlacioHack/xdem.git
 ```
 
 1. Fetch the latest version and merge into your master (example for GeoUtils)
