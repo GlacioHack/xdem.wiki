@@ -44,7 +44,7 @@ and replace all other `conda` commands with `mamba`.
 
 ### Get the latest version of GeoUtils/xdem - To do before making any change to the code
 
-0. Add the master GitHub repositories to your remotes (only once):
+0. Add the main GitHub repositories to your remotes (only once):
 ```
 cd GeoUtils
 git remote add upstream git@github.com:GlacioHack/GeoUtils.git
@@ -64,12 +64,12 @@ cd ../xdem
 git remote add upstream git@github.com:GlacioHack/xdem.git
 ```
 
-1. Fetch the latest version and merge into your master (example for GeoUtils)
+1. Fetch the latest version and merge into your main (example for GeoUtils)
 ```
 cd GeoUtils
-git checkout master
-git fetch upstream master
-git reset --hard upstream/master
+git checkout main
+git fetch upstream main
+git reset --hard upstream/main
 ```
 
 ### To implement a new feature or fix a bug
@@ -111,7 +111,7 @@ Once at least one person approved your changes and all tests succeeded, you can 
 10. Delete your branch. \
 When the PR is merged, please clean your branches, both locally and remotely:
 ```
-git checkout master
+git checkout main
 git branch -d branch_name   # delete your local branch
 git push origin --delete branch_name    # Delete the remote branch
 ```
