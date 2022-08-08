@@ -8,7 +8,7 @@ ignored_warnings = ["Starting a Matplotlib GUI outside of the main thread",
                         ".*fetching the attribute.*Polygon.*",]
 ```
 
-2. **The sneaky:** Defining a function with `def` in an example code (in `/docs/source/code`, which is used to check that the code snapshots shown in our documentation _do_ work) will result in a failure of the CI in GitHub Actions. This failure happens for the `exec()` in the function `test_example_code` in `tests/test_docs.py`. This issue is related to defining global variables through `exec()`, details [here](https://stackoverflow.com/questions/66940766/python-exec-in-defined-function-not-working). **Solution:** use a `lambda` function, or define the function directly in `xdem`!
+2. **The sneaky:** Defining a function with `def` in an example code (in `/docs/source/code`, which is used to check that the code snapshots shown in our documentation _do_ work or to create documentation-specific figures) will result in a failure of the CI in GitHub Actions. This failure happens for the `exec()` in the function `test_example_code` in `tests/test_docs.py`. This issue is related to defining global variables through `exec()`, details [here](https://stackoverflow.com/questions/66940766/python-exec-in-defined-function-not-working). **Solution:** use a `lambda` function, or define the function directly in `xdem`!
 ```python
 exec(infile.read().replace("plt.show()", "plt.close()"))
 ```
