@@ -2,7 +2,7 @@ Sometimes, tests pass locally but not during CI in GitHub Actions. Those errors 
 
 Here's a short list of such known errors that can happen, to avoid being stuck on those again once we've lost track months (years?) later:
 
-1. **The typical:** Package versions tend to change during CI's setup, updating to newest versions. Quite often those contain new warning about future deprecations or syntax changes. Those can be impossible to correct in our own package if they depend on another package (e.g. `numpy` warning in a `scikit` package). **Solution:** list those in the exclusion list of specific tests or, in case of the documentation test, in a dedicated list found in `tests/test_docs.py`:
+1. **The typical:** Package versions tend to change during CI's setup, updating to newest versions. Quite often those contain new warning about future deprecations or syntax changes. Those can be impossible to correct in our own package if they depend on another package (e.g. `numpy` warning in a `scikit` package), and can result in failure during tests. **Solution:** list those in the exclusion list of specific tests or, in case of the documentation test, in a dedicated list found in `tests/test_docs.py`:
 ```python
 ignored_warnings = ["Starting a Matplotlib GUI outside of the main thread",
                         ".*fetching the attribute.*Polygon.*",]
