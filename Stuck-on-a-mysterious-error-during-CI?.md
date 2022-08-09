@@ -22,3 +22,4 @@ sphinx.cmd.build.main(["-j", str(N_cores), os.path.join(self.docs_dir, "source/"
 values = np.empty((n_bins, unique_indices.shape[0]), dtype=float) * np.nan
 E       RuntimeWarning: invalid value encountered in multiply
 ```
+5. **The baffling:** `numba` sometimes does not recognized expressions such as `sum` (e.g., https://github.com/GlacioHack/xdem/runs/7742646090?check_suite_focus=true) while clearly supported (https://docs.python.org/3/library/functions.html#sum). Probably because of a slightly different environment setup by `mamba`, but still... The one who solves that one will get a cake.
