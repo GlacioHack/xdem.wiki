@@ -17,3 +17,8 @@ exec(infile.read().replace("plt.show()", "plt.close()"))
 ```python
 sphinx.cmd.build.main(["-j", str(N_cores), os.path.join(self.docs_dir, "source/"), os.path.join(self.docs_dir, "build/html")])
 ```
+4. **The unexpected:** Initialization of `np.ndarray` full of NaNs could historically be done in many ways: multiplying or summing a `np.zeros`, `np.ones` or `np.empty` with a `np.nan`. However, recently, `RuntimeWarning` have started to pop up a bit randomly with these methods, resulting in test failres. We could not track down the exact version change that triggered this (might be unexpected behaviour, so not in the logs), but it does seems to depend on the version of `numpy`. **Solution:** use `np.full(shape, np.nan, dtype)` to initialize those arrays!
+```python
+values = np.empty((n_bins, unique_indices.shape[0]), dtype=float) * np.nan
+E       RuntimeWarning: invalid value encountered in multiply
+```
