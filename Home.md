@@ -1,13 +1,16 @@
-Welcome to the xdem wiki!
+Welcome to the xDEM wiki!
 
-Discussions on the xdem structure [here](https://github.com/GlacioHack/xdem/wiki/Ideas-for-xdem-structure).
+The aim of this wiki is to help maintainers and contributors plan and archive notes on the development of the package. For the package documentation, see [https://xdem.readthedocs.io/](https://xdem.readthedocs.io/).
 
-What [scientific questions](https://github.com/GlacioHack/xdem/wiki/Long-term-scientific-questions) xdem should help answers?
+**Development plan:**
 
-Some useful conda tips for installing GlacioHack related packages and contribute in [Taking part to a GlacioHack](https://github.com/GlacioHack/xdem/wiki/Taking-part-to-a-GlacioHack).
+- Our original [Ideas for xDEM structure](https://github.com/GlacioHack/xdem/wiki/Ideas-for-xdem-structure).
+- What [Long-term scientific questions](https://github.com/GlacioHack/xdem/wiki/Long-term-scientific-questions) xDEM should help answers?
 
-Are you having a problem passing the tests? Maybe your solution is in [Stuck on a mysterious error during CI?](https://github.com/GlacioHack/xdem/wiki/Stuck-on-a-mysterious-error-during-CI%3F).
+**Contributing:**
 
-[Memo on Python and Numpy dtypes](https://github.com/GlacioHack/xdem/wiki/Memo-on-Python-and-numpy-%60dtype%60).
+- Some useful conda tips for installing GlacioHack related packages and contribute in [Taking part to a GlacioHack](https://github.com/GlacioHack/xdem/wiki/Taking-part-to-a-GlacioHack).
+- Opened a PR and having a problem passing the tests? Maybe your solution is in [Stuck on a mysterious error during CI](https://github.com/GlacioHack/xdem/wiki/Stuck-on-a-mysterious-error-during-CI%3F).
+- How to consistently test the type of your numerical input data? Here's a [Memo on Python and Numpy dtypes](https://github.com/GlacioHack/xdem/wiki/Memo-on-Python-and-numpy-%60dtype%60).
 
 
