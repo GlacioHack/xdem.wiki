@@ -31,7 +31,7 @@ From https://github.com/adehecq/xdem
  * [new branch]      fix_geoutils_update -> amaury/fix_geoutils_update
  * [new branch]      main                -> amaury/main
 ```
-And move the desired branch, as you would do working on upstream. However, this will give you a ``detached HEAD`` warning, which is normal.
+And move to the desired branch (the one the PR is opened on), as you would do working on upstream. Doing this will give you a ``detached HEAD`` warning, which is normal.
 ```
 > git checkout amaury/fix_geoutils_update 
 
