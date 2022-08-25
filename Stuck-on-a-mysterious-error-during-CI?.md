@@ -23,3 +23,8 @@ values = np.empty((n_bins, unique_indices.shape[0]), dtype=float) * np.nan
 E       RuntimeWarning: invalid value encountered in multiply
 ```
 5. **The baffling:** `numba` sometimes does not recognized expressions such as `sum` (e.g., https://github.com/GlacioHack/xdem/runs/7742646090?check_suite_focus=true) while clearly supported (https://numba.readthedocs.io/en/stable/reference/pysupported.html?highlight=sum). Probably because of a slightly different environment setup by `mamba`, but still... The one who solves that one will get a cake.
+
+6. **The futuristic**: typing annotations are cool, but sometimes they don't exist yet. If you want to use `tuple[]` or `list[]` to directly annotate your function input and output, make sure that you first do `from __future__ import annotations`, otherwise you'll get a not-so-nice:
+```
+TypeError: 'type' object is not subscriptable
+```
