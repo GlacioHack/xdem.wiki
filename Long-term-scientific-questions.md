@@ -1,4 +1,4 @@
-# A list of questions that xdem should help answer
+# A list of questions that xDEM should help answer
 
 ## DEMs: coregistration
 - What is the best (combination of) coregistration method for DEMs?
