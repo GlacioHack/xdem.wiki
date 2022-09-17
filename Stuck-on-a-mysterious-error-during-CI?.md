@@ -28,3 +28,8 @@ E       RuntimeWarning: invalid value encountered in multiply
 ```
 TypeError: 'type' object is not subscriptable
 ```
+
+7. **The parallelized:** getting errors in CI while reading/saving a vector file? a raster? or maybe even more sneaky: a bit randomly, a different nodata is associated with the raster data? Check out if `pytest-xargs` is used, i.e. if an argument such as `-n=auto` is passed to `pytest`. Errors can be mysterious as they can simply lead to a Raster full of nodatas:
+```
+Warning: All input values are the same.
+```
