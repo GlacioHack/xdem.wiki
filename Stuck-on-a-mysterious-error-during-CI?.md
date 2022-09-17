@@ -22,14 +22,14 @@ sphinx.cmd.build.main(["-j", str(N_cores), os.path.join(self.docs_dir, "source/"
 values = np.empty((n_bins, unique_indices.shape[0]), dtype=float) * np.nan
 E       RuntimeWarning: invalid value encountered in multiply
 ```
-5. **The baffling:** `numba` sometimes does not recognized expressions such as `sum` (e.g., https://github.com/GlacioHack/xdem/runs/7742646090?check_suite_focus=true) while clearly supported (https://numba.readthedocs.io/en/stable/reference/pysupported.html?highlight=sum). Probably because of a slightly different environment setup by `mamba`, but still... The one who solves that one will get a cake.
+5. **The baffling:** For some reason, `numba` sometimes does not recognized expressions such as `sum` (e.g., https://github.com/GlacioHack/xdem/runs/7742646090?check_suite_focus=true) while clearly supported (https://numba.readthedocs.io/en/stable/reference/pysupported.html?highlight=sum). Probably because of a slightly different environment setup by `mamba`, but still... The one who solves that one will get a cake.
 
-6. **The futuristic**: typing annotations are cool, but sometimes they don't exist yet. If you want to use `tuple[]` or `list[]` to directly annotate your function input and output, make sure that you first do `from __future__ import annotations`, otherwise you'll get a not-so-nice:
+6. **The futuristic**: Typing annotations are cool, but sometimes they don't exist yet. If you want to use `tuple[]` or `list[]` to directly annotate your function input and output, make sure that you first do `from __future__ import annotations`, otherwise you'll get a not-so-nice:
 ```
 TypeError: 'type' object is not subscriptable
 ```
 
-7. **The parallelized:** getting errors in CI while reading/saving a vector file? a raster? or maybe even more sneaky: a bit randomly, a different nodata is associated with the raster data? Check out if `pytest-xargs` is used, i.e. if an argument such as `-n=auto` is passed to `pytest`. Errors can be mysterious as they can simply lead to a Raster full of nodatas:
+7. **The parallelized:** Getting errors in CI while reading/saving a vector file? a raster? or maybe even more sneaky: a bit randomly, a different nodata is associated with the raster data? Check out if `pytest-xargs` is used, i.e. if an argument such as `-n=auto` is passed to `pytest`. Errors can be mysterious as they can simply lead to a Raster full of nodatas:
 ```
 Warning: All input values are the same.
 ```
