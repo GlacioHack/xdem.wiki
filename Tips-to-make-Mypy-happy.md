@@ -35,9 +35,10 @@ def curvature(
     use_richdem: bool = False,
 ) -> np.ndarray: ...
 
+```
 _**Always repeat all default parameters when making the overload, or you'll have some nasty errors!**_
 
-```
+
 2. Is the above really going to work? Well, actually, no! **Order matters!** Mypy generally considers custom-defined types such as `RasterType` as `Any`. So the first `@overload` can take `Any` as input, which includes anything... iuncluding the NumPy arrays defined in the second `@overload`. In order to work, one always needs to write in last the overload with the broader input type, and the first one with the narrower one!
 
 3. The output depends on the value of a parameter? Consider using `Literal`, for example:
