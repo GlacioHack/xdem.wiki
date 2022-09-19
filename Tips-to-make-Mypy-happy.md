@@ -1,4 +1,12 @@
-Here are some of the most common MyPy problems we often run into, the examples might avoid a long search on the web:
+Here are some of the most common MyPy problems we often run into, the examples might avoid a long search on the web.
+A summary of points to quickly get to the details:
+
+1. How to define **overloading** of a function when mypy complains about different possible outputs;
+2. How to order **overloading** definitions to avoid "overloading signature X will never be matched";
+3. How to deal with **overloading** dependent on a Literal (e.g. `tag=True`) for their output;
+4. The special case of **overloading** based on a parameter located after a default argument;
+
+In detail:
 
 1. You have defined a function, but the output depends on the input?
 
@@ -55,7 +63,7 @@ def crop(
     cropGeom: RasterType | Vector | list[float] | tuple[float, ...],
     mode: Literal["match_pixel"] | Literal["match_extent"] = "match_pixel",
     *,
-    inplace: Literal[True],
+    inplace: Literal[True] = True,
 ) -> None:
     ...
 
