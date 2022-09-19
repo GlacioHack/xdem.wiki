@@ -27,8 +27,9 @@ def curvature(
     use_richdem: bool,
 ) -> np.ndarray: ...
 ```
+2. Is the above really going to work? Well, actually, no! **Order matters!** Mypy generally considers custom-defined types such as `RasterType` as `Any`. So the first `@overload` can take `Any` as input, which includes anything... iuncluding the NumPy arrays defined in the second `@overload`. In order to work, one always needs to write in last the overload with the broader input type, and the first one with the narrower one!
 
-2. The output depends on the value of a parameter? Consider using `Literal`, for example:
+3. The output depends on the value of a parameter? Consider using `Literal`, for example:
 
 ```python
 def get_nanarray(self, return_mask: bool = False) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
@@ -45,7 +46,7 @@ def get_nanarray(self, return_mask: Literal[True]) -> tuple[np.ndarray, np.ndarr
     ...
 ```
 
-3. When the parameter is located after a default argument, use a `*` to help MyPy look in the right place, and repeat the default function state in one last overload:
+4. When the parameter is located after a default argument, use a `*` to help MyPy look in the right place, and repeat the default function state in one last overload:
 
 ```python
 @overload
