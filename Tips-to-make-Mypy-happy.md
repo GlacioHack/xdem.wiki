@@ -25,15 +25,18 @@ You can specify this with `@overloading` directly before the function, as follow
 def curvature(
     dem: RasterType,
     resolution: float | tuple[float, float] | None,
-    use_richdem: bool,
+    use_richdem: bool = False,
 ) -> Raster: ...
 
 @overload
 def curvature(
     dem: np.ndarray | np.ma.masked_array,
     resolution: float | tuple[float, float] | None,
-    use_richdem: bool,
+    use_richdem: bool = False,
 ) -> np.ndarray: ...
+
+_**Always repeat all default parameters when making the overload, or you'll have some nasty errors!**_
+
 ```
 2. Is the above really going to work? Well, actually, no! **Order matters!** Mypy generally considers custom-defined types such as `RasterType` as `Any`. So the first `@overload` can take `Any` as input, which includes anything... iuncluding the NumPy arrays defined in the second `@overload`. In order to work, one always needs to write in last the overload with the broader input type, and the first one with the narrower one!
 
