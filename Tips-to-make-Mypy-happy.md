@@ -36,6 +36,8 @@ def curvature(
 ) -> np.ndarray: ...
 
 ```
+
+And don't forget:
 _**Always repeat all default parameters when making the overload, or you'll have some nasty errors!**_
 
 
