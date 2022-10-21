@@ -69,7 +69,7 @@ git remote add upstream git@github.com:GlacioHack/xdem.git
 cd GeoUtils
 git checkout main
 git fetch upstream main
-git reset --hard upstream/main
+git rebase upstream/main
 ```
 
 ### To implement a new feature or fix a bug
@@ -115,6 +115,9 @@ git checkout main
 git branch -d branch_name   # delete your local branch
 git push origin --delete branch_name    # Delete the remote branch
 ```
-You can view all your branches with `git branch -a`. The ones with 'remotes' prefix are the remote ones, possibly including branches from other contributors (yours will start with remotes/origin) and the ones without the 'remote' suffix are the local ones.
-
+You can view all your branches with `git branch -a`. The ones with 'remotes' prefix are the remote ones, possibly including branches from other contributors (yours will start with remotes/origin) and the ones without the 'remote' suffix are the local ones. 
+To ensure you see the updated branch list, type:
+```
+git remote update remote_name --prune
+```
 
