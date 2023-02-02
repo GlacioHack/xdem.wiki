@@ -33,3 +33,12 @@ TypeError: 'type' object is not subscriptable
 ```
 Warning: All input values are the same.
 ```
+
+8. **The timely:** Getting error about `Permission` access for writing temporary files on Windows? The `tempfile` module is a bit more tricky on Windows, for example for `NamedTemporaryFiles`:
+> Whether the name can be used to open the file a second time,
+> while the named temporary file is still open, varies across platforms
+> (it can be so used on Unix; it cannot on Windows NT or later).
+To be able to write/read several times, we need to ensure the `mode="w"` and `delete=False` options are selected (and for some files with the right suffix as well):
+```python
+    outfile = tempfile.NamedTemporaryFile(suffix=".tif", mode="w", delete=False)
+```
