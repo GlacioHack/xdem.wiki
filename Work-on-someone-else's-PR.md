@@ -19,7 +19,7 @@ upstream	https://github.com/GlacioHack/xdem.git (push)
 ```
 Then, fetch the fork.
 ```
-> git fetch amaury
+> git fetch amaury --prune
 
 remote: Enumerating objects: 33, done.
 remote: Counting objects: 100% (33/33), done.
