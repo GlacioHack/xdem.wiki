@@ -72,6 +72,8 @@ git fetch upstream main
 git rebase upstream/main
 ```
 
+Alternatively to the third command, you can do `git fetch --all --prune` to update all branches and remove deleted ones.
+
 ### To implement a new feature or fix a bug
 
 1. Create a new local branch - the branch name should state what the feature/fix is e.g. (feature/coreg or fix/bug1) \
