@@ -17,23 +17,20 @@ The purpose of this story is to list all the tickets referring to the implementa
 
 - [ ] Refacto tests [#549](https://github.com/GlacioHack/xdem/issues/549)
 
-## Classification
+## Dem_processing
 
-- [ ] Add demcompare metrics class
+- [ ] Add all demcompare metrics class
 
 ## Creation of the CLI (iterative way)
 
 - [ ] Implement a rudimentary CLI
 - [ ] Implement the config file
 - [ ] Launch the Nuth and Kaab coregistration
-- [ ] ...
+- [ ] Get all coregistrations methods
+- [ ] Add demcompare metrics to CLI
 
 ## Governance
 
 - [ ] License
 - [ ] Governance
 - [ ] Copyright
-
-## Dem_processing 
-
-- [ ] TODO
