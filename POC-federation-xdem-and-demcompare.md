@@ -11,11 +11,11 @@ The purpose of this story is to list all the tickets referring to the implementa
 
 ## Start
 
-- [ ] Review linting  [#549](https://github.com/GlacioHack/xdem/issues/549)
+- [ ] Review linting  
 
 ## Tests
 
-- [ ] Add a conftest
+- [ ] Refacto tests [#549](https://github.com/GlacioHack/xdem/issues/549)
 
 ## Classification
 
