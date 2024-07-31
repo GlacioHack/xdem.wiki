@@ -2,7 +2,7 @@ This page gathers all the information related to the implementation of the POC f
 
 # Development environment 
 
-TODO ()
+[DOING](https://github.com/GlacioHack/xdem/issues/548)
 
 
 # STORY
@@ -11,7 +11,7 @@ The purpose of this story is to list all the tickets referring to the implementa
 
 ## Start
 
-- [ ] Implementation of development rules
+- [ ] Implementation of development rules [#549](https://github.com/GlacioHack/xdem/issues/549)
 - [ ] Review linting
 
 ## Tests
