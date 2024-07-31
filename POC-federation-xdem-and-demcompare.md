@@ -19,18 +19,14 @@ The purpose of this story is to list all the tickets referring to the implementa
 
 ## Classification
 
-- [ ] Add basic metrics
-- [ ] Manage classification
-- [ ] Manage metrics by class
-- [ ] Manage metrics by slope
+- [ ] Add demcompare metrics class
 
-## Creation of the CLI
+## Creation of the CLI (iterative way)
 
 - [ ] Implement a rudimentary CLI
 - [ ] Implement the config file
 - [ ] Launch the Nuth and Kaab coregistration
-- [ ] Add basic stats on alti-diff
-- [ ] Add basic stats on sec and refs
+- [ ] ...
 
 ## Governance
 
