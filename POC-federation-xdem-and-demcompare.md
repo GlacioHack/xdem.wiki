@@ -11,8 +11,7 @@ The purpose of this story is to list all the tickets referring to the implementa
 
 ## Start
 
-- [ ] Implementation of development rules [#549](https://github.com/GlacioHack/xdem/issues/549)
-- [ ] Review linting
+- [ ] Review linting  [#549](https://github.com/GlacioHack/xdem/issues/549)
 
 ## Tests
 
