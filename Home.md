@@ -9,8 +9,8 @@ The aim of this wiki is to help maintainers and contributors plan and archive no
 
 **Contributing:**
 
-- Forgot how to [Work on someone else's PR?](https://github.com/GlacioHack/xdem/wiki/Work-on-someone-else's-PR)
-- Want to [Add a new coregistration or get a reminder of the class structure?](https://github.com/GlacioHack/xdem/wiki/Things-to-know-on-coregistration-methods)
+- Forgot how to [Work on someone else's PR](https://github.com/GlacioHack/xdem/wiki/Work-on-someone-else's-PR).
+- Want to [Add a new coregistration or get a reminder of the class structure](https://github.com/GlacioHack/xdem/wiki/Things-to-know-on-coregistration-methods).
 - Some useful conda tips for installing GlacioHack related packages and contribute in [Taking part to a GlacioHack](https://github.com/GlacioHack/xdem/wiki/Taking-part-to-a-GlacioHack).
 - Opened a PR and having a problem passing the tests? Maybe your solution is in [Stuck on a mysterious error during CI](https://github.com/GlacioHack/xdem/wiki/Stuck-on-a-mysterious-error-during-CI%3F).
 - Running pre-commit and Mypy is giving trouble with type-checking? Here's a list of [Tips for making Mypy happy](https://github.com/GlacioHack/xdem/wiki/Tips-to-make-Mypy-happy).
