@@ -4,7 +4,7 @@ If not the case, first get a user-oriented introduction to the working of these 
 
 ## Summary of `Coreg` class structure
 
-**The parent `Coreg` class** implements core methods `fit()`, `apply()` (and others) shared across all coregistration subclasses, and initiates a `meta` dictionary through its `__init__` which stores any metadata inputs/outputs about the method. The parent `Coreg` class `fit` method re-directs to non-public functions `_fit_rst_rst`, `_fit_rst_pts` and `_fit_pts_pts` for fitting (raster-raster, raster-point or point-point input) and `_apply_rst` or `_apply_pts`. These functions are meant to be overridden in subclasses such as `NuthKaab` or `Deramp` implementing a specific method.
+**The parent `Coreg` class** implements core methods `fit()`, `apply()` (and others) shared across all coregistration subclasses, and initiates a `meta` dictionary through its `__init__` which stores any metadata inputs/outputs about the method. The `fit()` and `apply()` methods re-direct to non-public functions `_fit_rst_rst`, `_fit_rst_pts` and `_fit_pts_pts` for fitting (raster-raster, raster-point or point-point input) and `_apply_rst` or `_apply_pts`. These functions are meant to be overridden in subclasses implementing a specific coregistration, such as `NuthKaab` or `Deramp`.
 
 **The `AffineCoreg` subclass** of `Coreg` is the parent class for all coregistration methods that can be described by an affine transformation. All AffineCoreg` methods the same `apply_matrix` functions for any raster or point input, and thus have no `_apply_` function to implement. Only the `_fit_xxx` functions have to be implemented.
 
