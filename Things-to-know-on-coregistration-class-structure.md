@@ -1,5 +1,7 @@
 Whether we want to add a new method, or do some maintenance, here's a list of things that are good to know.
 
+If not the case, first get a user-oriented introduction to the working of these classes **in [xDEM's documentation](https://xdem.readthedocs.io/en/stable/coregistration.html)**.
+
 ## Summary of `Coreg` class structure
 
 **The parent `Coreg` class** implements core methods `fit()`, `apply()` (and others) shared across all coregistration subclasses, and initiates a `meta` dictionary through its `__init__` which stores any metadata inputs/outputs about the method. The parent `Coreg` class `fit` method re-directs to non-public functions `_fit_rst_rst`, `_fit_rst_pts` and `_fit_pts_pts` for fitting (raster-raster, raster-point or point-point input) and `_apply_rst` or `_apply_pts`. These functions are meant to be overridden in subclasses such as `NuthKaab` or `Deramp` implementing a specific method.
