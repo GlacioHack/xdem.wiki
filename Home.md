@@ -14,7 +14,7 @@ The aim of this wiki is to help maintainers and contributors plan and archive no
 - Some useful conda tips for installing GlacioHack related packages and contribute in [Taking part to a GlacioHack](https://github.com/GlacioHack/xdem/wiki/Taking-part-to-a-GlacioHack).
 - Opened a PR and having a problem passing the tests? Maybe your solution is in [Stuck on a mysterious error during CI](https://github.com/GlacioHack/xdem/wiki/Stuck-on-a-mysterious-error-during-CI%3F).
 - Running pre-commit and Mypy is giving trouble with type-checking? Here's a list of [Tips for making Mypy happy](https://github.com/GlacioHack/xdem/wiki/Tips-to-make-Mypy-happy).
-- Problem packaging on Conda-Forge? Here's a list of [Conda-forge things to know]().
+- Problem packaging on Conda-Forge? Here's a list of [things to know on Conda-Forge](https://github.com/GlacioHack/xdem/wiki/Conda%E2%80%90forge-packaging:-Things-to-know).
 - How to consistently test the type of your numerical input data? Here's a [Memo on Python and Numpy dtypes](https://github.com/GlacioHack/xdem/wiki/Memo-on-Python-and-numpy-%60dtype%60) and a [Memo on np.ndarray and np.ma.masked_array](https://github.com/GlacioHack/xdem/wiki/Memo-on-%60np.ndarray%60-and-%60np.ma.masked_array%60-types).
 
 
