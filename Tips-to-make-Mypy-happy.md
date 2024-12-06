@@ -18,7 +18,7 @@ def curvature(
 ) -> np.ndarray | Raster:
 ```
 
-You can specify this with `@overloading` directly before the function, as follows:
+You can specify this with `@overload` directly before the function, as follows:
 
 ```python
 @overload
