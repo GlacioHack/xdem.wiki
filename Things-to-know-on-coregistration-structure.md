@@ -27,3 +27,10 @@ All `Coreg` method define their metadata by passing a single dictionary to `Core
 3. Add a string description of new specific arguments in `coreg.base.dict_key_to_str`, to be displayed in `Coreg.info()`,
 4. Add the `_fit_xxx` function, using the common core function described above for subsampling + performing a bin/fit. For a `BiasCorr` subclass, the function should derive bias variables and end by pointing towards `BiasCorr._fit_rst_rst_and_rst_pts`. For an `AffineCoreg` subclass, the function should end by storing the output affine matrix in the metadata, as done in other affine classes.
 5. (Only for `BiasCorr` subclasses) Add the derivation of the bias variables in an `_apply_xxx` function, which then points to `BiasCorr._apply_rst_pts`.
+
+## Structure of iterative affine coregistration
+
+Affine coregistration functions that are ultimately called by the class structure, like `icp()`, `nuth_kaab()` also have their own internal structure, reusing a set of `_preprocess_` functions, and using `_iterate_method` to iterate through their own `_xxx_iteration_step()` function, that always calls a `_xxx_fit()` step aiming at optimizing their `_xxx_fit_func()`.
+Here's a flowchart overview of that structure below:
+
+![xdem_coreg_iterative](https://github.com/user-attachments/assets/4913084e-bf06-46f6-b26f-73a4d2ed6325)
