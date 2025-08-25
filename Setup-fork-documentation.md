@@ -1,0 +1,6 @@
+Here are the steps to **generate a non-public ReadTheDocs documentation of an xDEM fork** (for example, to share during review of a PR involving significant documentation changes):
+
+- Create ReadTheDocs account here (choose Community): https://about.readthedocs.com/,
+- Select "Add Project" and add your GitHub **fork** repository of xDEM,
+- In "Versions", select "Add Version" to add **any branch of your fork for which you want to generate the online docs**. Set it as  "Active" (from now on, a documentation will be built for each commit on this branch), and also make sure to set it as "Hidden" so that it stays private and doesn't appear on Google as another xDEM documentation,
+- A documentation for this branch will start building in "Builds". If you click on its "Version branch_name" link, you can see the build details (in case an error is raised during build). And, if the build is finished, you can click "View Docs" on the right side, which gives you the documentation link (to share in a PR). This link will stay the same for this branch, even when new commits trigger new builds.
