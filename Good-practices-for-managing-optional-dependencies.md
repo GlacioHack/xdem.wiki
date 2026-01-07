@@ -57,7 +57,7 @@ def myoptionalfunc()
     # Rest of the code that uses myoptionaldep...
 ```
 
-**Exception:** An exception to this are functions that **NEED to be defined before runtime**, such as decorated functions or to-be-compiled Numba functions (that don't accept inside import). In this case, use a `try/except` at head of file, and a "fake" decorator for when the optional dependency does not exist.
+**Exception:** An exception to this are functions that **NEED to be defined before runtime**, such as decorated functions, to-be-compiled Numba functions (that don't accept inside import) or inherited classes (that need to be defined during `MyClass(OptionalClass)`. In this case, use a `try/except` at head of file, and add a "fake" decorator or `object` subclass for when the optional dependency does not exist.
 
 ```python
 
