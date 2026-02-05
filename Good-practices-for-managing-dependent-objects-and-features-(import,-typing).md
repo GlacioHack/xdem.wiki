@@ -132,8 +132,6 @@ One should do:
 ```python
 # In feature.py called by Raster class in raster.py
 
-
-
 myfeature(input, ...):
 
    from geoutils import PointCloud  # Only happens at runtime
