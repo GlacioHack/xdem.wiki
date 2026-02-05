@@ -8,7 +8,7 @@ We separate object and features into separate python modules, and `Object` depen
 
 However, we might want to also have `Object` appear within `feature` at different occasions:
 - To declare the type of `Object` as a possible input of `feature()`,
-- To check at runtime doing `isinstance(user_input, Object)`,
+- To check user-input at runtime doing `isinstance(user_input, Object)`,
 - Or to create a new `Object` by calling a class method of `Object`.
 
 This problem can scale badly with multiple objects that depend on each other through multiple features...
