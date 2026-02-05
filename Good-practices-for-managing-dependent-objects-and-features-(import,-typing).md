@@ -4,18 +4,21 @@ There are several good practices to remember when creating inter-dependent objec
 
 Let's take the example of an `Object` that implements `feature()` (in our case `Object` could be `Raster` and `feature()` could be `reproject()`).
 
-We separate object and features into separate python modules, and `Object` depends on feature by needing to import a `_feature()` in separate `feature.py` module.
-However, we might want to also have `feature` depend on things defined in `Object`:
-- Declare the type of `Object` as a possible input of `feature()`,
-- Check at runtime doing `isinstance(user_input, Object)`,
-- Or create a new `Object` by calling a class method of `Object`.
+We separate object and features into separate python modules, and `Object` depends on feature by needing to import a `_feature()` in separate `feature.py` module (that is the natural way of doing it, and good practice).
 
-This problem can scale badly with multiple objects that depend on each other.
+However, we might want to also have `Object` appear within `feature` at different occasions:
+- To declare the type of `Object` as a possible input of `feature()`,
+- To check at runtime doing `isinstance(user_input, Object)`,
+- Or to create a new `Object` by calling a class method of `Object`.
+
+This problem can scale badly with multiple objects that depend on each other through multiple features...
 
 Additionally, within a `_feature` method, the layering can also be complex in case of multiple backends (chunked operations, Dask/Multiprocessing support), for instance:
 - Our objects methods `Object.feature()` calls a main function `feature()`,
 - The parent function `feature()`  dispatches towards either a `_feature()` (core function, unchunked), or a `_feature_dask` (Dask backend), or `_feature_multiproc` (Multiproc backend),
 - The `_feature_dask` and `_feature_multiproc` rely on a similar block/chunk logic, so both call a `_feature_chunk`, which itself calls `_feature()` underneath.
+
+**So how do we scale this reliably?**
 
 ## Solutions for structure 
 
