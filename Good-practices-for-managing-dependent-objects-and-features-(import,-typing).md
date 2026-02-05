@@ -56,7 +56,7 @@ There are several aspects to consider to avoid issues with imports and facilitat
 
 1. **Non-runtime type checking (in function declaration)**
 
-**To solve non-runtime typing**, a good practice is to use `typing`'s `TYPE_CHECKING` at top of file to isolate typing imports
+**To solve non-runtime typing**, a good practice is to** use `typing`'s `TYPE_CHECKING` at top of file** to isolate typing imports
 
 For example, instead of doing:
 ```python
@@ -83,7 +83,7 @@ myfeature(input: Raster, ...):
  
 2. **Duck typing (for runtime user-input checks)**
 
-**To solve object type check during runtime**, a good practice is to use duck typing. (or use `typing.Protocol` in certain cases, but those fit less well with our objects)
+**To solve object type check during runtime**, a good practice is to use **duck typing**. (or use `typing.Protocol` in certain cases, but those fit less well with our objects)
 
 This means doing `hasattr(obj, "obj_attr")` instead of `isinstance(obj, Object)`, thereby removing the need to import `Object` during runtime.
 
@@ -111,8 +111,8 @@ myfeature(input, ...):
 
 3. **Lazy/In-method imports (for runtime object instantiation)** 
 
-Sometimes a cross-import is absolutely necessary, for instance to create a new instance of `Object` in `feature()` (this can usually be circumvented for the same `Object` by calling a class method from `self` (input) such as our `from_array`, but the issue can be unavoidable when working with different objects, like creating `Object1` from `Object2.feature()`).
-In this case, we can simply import from within the method (only triggers during runtime) to avoid circularity issues.
+**Sometimes a cross-import is absolutely necessary**, for instance to create a new instance of `Object` in `feature()` (this can usually be circumvented for the same `Object` by calling a class method from `self` (input) such as our `from_array`, but the issue can be unavoidable when working with different objects, like creating `Object1` from `Object2.feature()`).
+In this case, **we can simply import "lazily"** = from within the method (only triggers during runtime) to avoid circularity issues.
 
 For example, instead of doing:
 ```python
