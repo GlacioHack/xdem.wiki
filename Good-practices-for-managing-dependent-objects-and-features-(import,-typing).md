@@ -120,7 +120,7 @@ In this case, **we can simply import "lazily"** = from within the method (only t
 
 For example, instead of doing:
 ```python
-# In feature.py called by Raster class in raster.py
+# In feature.py called by Raster module
 
 # Creates a circular dependency if a feature of PointCloud needs to do the same for Raster
 from geoutils import PointCloud  
@@ -134,7 +134,7 @@ myfeature(input, ...):
 One should do:
 
 ```python
-# In feature.py called by Raster class in raster.py
+# In feature.py called by Raster module
 
 myfeature(input, ...):
 
