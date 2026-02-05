@@ -11,6 +11,7 @@ The aim of this wiki is to help maintainers and contributors plan and archive no
 
 - Forgot how to [Work on someone else's PR](https://github.com/GlacioHack/xdem/wiki/Work-on-someone-else's-PR).
 - Want to [Add a new coregistration or get a reminder of the class structure](https://github.com/GlacioHack/xdem/wiki/Things-to-know-on-coregistration-structure).
+- A reminder on [Good practices for managing dependent objects and features, especially imports and typing](https://github.com/GlacioHack/xdem/wiki/Good-practices-for-managing-dependent-objects-and-features-(import,-typing)).
 - A reminder on [Good practices for managing optional dependencies](https://github.com/GlacioHack/xdem/wiki/Good-practices-for-managing-optional-dependencies).
 - Some useful conda tips for installing GlacioHack related packages and contribute in [Taking part to a GlacioHack](https://github.com/GlacioHack/xdem/wiki/Taking-part-to-a-GlacioHack).
 - Opened a PR and having a problem passing the tests? Maybe your solution is in [Stuck on a mysterious error during CI](https://github.com/GlacioHack/xdem/wiki/Stuck-on-a-mysterious-error-during-CI%3F).
