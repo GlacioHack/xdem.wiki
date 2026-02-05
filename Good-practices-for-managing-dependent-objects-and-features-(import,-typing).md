@@ -56,7 +56,7 @@ There are several aspects to consider to avoid issues with imports and facilitat
 
 1. **Non-runtime type checking (in function declaration)**
 
-**To solve non-runtime typing**, a good practice is to** use `typing`'s `TYPE_CHECKING` at top of file** to isolate typing imports
+**To solve static, non-runtime typing**, a good practice is to use `typing`'s **`TYPE_CHECKING` at top of file** to isolate typing imports
 
 For example, instead of doing:
 ```python
