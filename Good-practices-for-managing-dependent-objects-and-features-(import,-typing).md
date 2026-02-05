@@ -97,6 +97,8 @@ myfeature(input, ...):
    # Check user input is correct
    if not isinstance(input, Raster):
        raise ValueError("Wrong input")
+   # Feature uses some specific attributes...
+   return func(input.crs)
 ```
 
 One should do:
@@ -106,7 +108,9 @@ One should do:
 
 myfeature(input, ...):
    if not hasattr(input, "crs"):
-       raise ValueError("Wrong input")
+       raise ValueError("Wrong input, did not implement 'crs'")
+   # Feature uses specific attributes safely
+   return func(input.crs)
 ```
 
 3. **Lazy/In-method imports (for runtime object instantiation)** 
