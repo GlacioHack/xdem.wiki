@@ -111,7 +111,7 @@ myfeature(input, ...):
 
 3. **Lazy/In-method imports (for runtime object instantiation)** 
 
-Sometimes a cross-import is absolutely necessary, for instance it is sometimes in order to create a new instance of `Object` in `feature()` (this can be circumvented for the same `Object` by calling a class method from `self` (input), but often happens for different objects, like creating `Object1` from `Object2.feature()`).
+Sometimes a cross-import is absolutely necessary, for instance to create a new instance of `Object` in `feature()` (this can usually be circumvented for the same `Object` by calling a class method from `self` (input) such as our `from_array`, but the issue can be unavoidable when working with different objects, like creating `Object1` from `Object2.feature()`).
 In this case, we can simply import from within the method (only triggers during runtime) to avoid circularity issues.
 
 For example, instead of doing:
