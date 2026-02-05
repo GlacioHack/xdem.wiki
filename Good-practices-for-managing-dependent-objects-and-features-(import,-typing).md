@@ -2,7 +2,7 @@ There are several good practices to remember when creating inter-dependent objec
 
 ## Problem
 
-For example, a common case is the following for an `Object` class that implements `feature()` (in our case `Object` could be `Raster` and `feature()` could be `reproject()`).
+Let's take the example of an `Object` that implements `feature()` (in our case `Object` could be `Raster` and `feature()` could be `reproject()`).
 
 We separate object and features into separate python modules, and `Object` depends on feature by needing to import a `_feature()` in separate `feature.py` module.
 However, we might want to also have `feature` depend on things defined in `Object`:
