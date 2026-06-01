@@ -6,6 +6,7 @@ The aim of this wiki is to help maintainers and contributors plan and archive no
 
 - Our original [Ideas for xDEM structure](https://github.com/GlacioHack/xdem/wiki/Ideas-for-xdem-structure).
 - What [Long-term scientific questions](https://github.com/GlacioHack/xdem/wiki/Long-term-scientific-questions) xDEM should help answers?
+- Related [packages dealing with elevation data](https://github.com/GlacioHack/xdem/wiki/DEM-related-code-packages)
 
 **Contributing:**
 
