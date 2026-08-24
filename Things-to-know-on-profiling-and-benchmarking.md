@@ -1,5 +1,5 @@
 
-GeoUtils separates profiling, large data tests and benchmarks. The names are close, so here is what each piece means and where it lives.
+GeoUtils separates profiling, large data tests and benchmarks. Below is what each piece means and where it lives.
 
 ## Profiler
 
@@ -9,7 +9,7 @@ Its main helper, `geoutils.profiler.profile_call()`, runs one function and retur
 
 ## Dask benchmark workflows
 
-A benchmark workflow is a reusable code path that we want to measure or stress-test.
+A benchmark workflow is a reusable code path that we want to measure (CPU/RAM) depending on raster/pointcloud size.
 
 The Dask workflows are defined in `benchmarks/_dask_workflows.py`. They create lazy rasters larger than worker memory, run package operations we want to test such as `reproject()` followed by `mean()`, and finish with a small result: a scalar, a sample, or a chunked write. They are shared by the heavy pytest tests and ASV.
 
