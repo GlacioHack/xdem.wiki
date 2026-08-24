@@ -44,5 +44,5 @@ For running the large dataset locally, possibly with tuned parameters through en
 ```bash
 GEOUTILS_DASK_STRESS_SHAPE=8192 \
 GEOUTILS_DASK_STRESS_MEMORY_LIMIT=512MB \
-pytest --run-large-data -m large_data tests/test_benchmark/test_dask_memory.py -ra
+pytest -large-data -m large_data -ra
 ```
