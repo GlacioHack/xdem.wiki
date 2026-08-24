@@ -42,7 +42,7 @@ asv run --quick --show-stderr -E existing
 
 For running the large dataset locally, possibly with tuned parameters through environment variables (first two lines optional):
 ```bash
-GEOUTILS_DASK_STRESS_SHAPE=8192 \
-GEOUTILS_DASK_STRESS_MEMORY_LIMIT=512MB \
+GEOUTILS_DASK_LARGE_DATA_SHAPE=8192 \
+GEOUTILS_DASK_LARGE_DATA_MEMORY_LIMIT=512MB \
 pytest -large-data -m large_data -ra
 ```
