@@ -3,7 +3,7 @@ GeoUtils separates profiling, large data tests and benchmarks. The names are clo
 
 ## Profiler
 
-The profiler is package code in `geoutils/profiler.py`.
+The profiler is in `geoutils/profiler.py`, and aims to be reusable through the public API.
 
 Its main helper, `geoutils.profiler.profile_call()`, runs one function and returns the result plus runtime and peak RAM. It uses `psutil` for the main Python process. If a distributed Dask client is active, it also uses Dask's `MemorySampler` to report worker RAM and spilled memory. This is the measurement layer reused by tests and benchmarks.
 
