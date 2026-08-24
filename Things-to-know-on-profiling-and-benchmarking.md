@@ -17,7 +17,7 @@ The Dask workflows are defined in `benchmarks/_dask_workflows.py`. They create l
 
 The large data tests are pytest tests in `benchmarks/test_large_data.py`.
 
-They run the Dask workflows on a constrained Dask `LocalCluster` and check that the result is correct and execution stays out-of-core. They are marked as `large_data`, skipped by default, and only run when pytest is called with `--run-large-data`. They can also be triggered manually through the `benchmarks` workflow in GitHub Actions.
+They run the Dask workflows on a constrained Dask `LocalCluster` and check that the result is correct and execution stays out-of-core. They are marked as `large_data`, skipped by default, and only run when pytest is called with `-large-data`. They can also be triggered manually through the `benchmarks` workflow in GitHub Actions.
 
 ## ASV benchmarks
 
