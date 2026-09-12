@@ -84,7 +84,8 @@ def myfunc_calling_compiled:
 
 To ensure all scenarios are tested thoroughly, the best is to:
 - Run CI with several environments: only required, then required + optional dependencies,
-- Add `pytest.importorskip("myoptionaldep")` in all tests (functions or whole module) that require an optional dependency,
+- Add `pytest.importorskip("myoptionaldep")` in all function tests that require an optional dependency,
+- CAREFUL: For skipping a whole `TestModule` class, use `@pytest.mark.skipif(find_spec("myoptionaldep") is None, reason="Only runs if myoptionaldep is installed."), as using `importorskip` in the class will skip the whole FILE (and not CLASS).
 - Add a test checking the `ImportError` is raised properly for each function relying on an optional dependency that should, which should be skipped when the package exists, for example using `pytest.mark.skip(importlib.util.find_spec("myoptionaldep") is not None, reason="Only runs if myoptionaldep is missing")`
 
 ```python
